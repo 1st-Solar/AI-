@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Dashboard | Aviator Predictor Pro</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <header class="header">
+        <div class="logo-container">
+            <img src="assets/images/logo.svg" alt="Aviator Predictor Pro" class="logo">
+            <h1>Live <span>Dashboard</span></h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#predictions">Predictions</a></li>
+                <li><a href="#history">History</a></li>
+                <li><a href="pricing.html">Upgrade</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <section class="live-prediction">
+            <div class="prediction-card">
+                <h3>Next Round Prediction</h3>
+                <div class="prediction-value pulse" id="current-prediction">2.45x</div>
+                <div class="prediction-meta">
+                    <span class="accuracy">Accuracy: <span id="accuracy">87.3%</span></span>
+                    <span class="time">Updated: <span id="update-time">Just now</span></span>
+                </div>
+                <div class="bet-actions">
+                    <button class="btn btn-primary" data-multiplier="1.5">Bet 1.5x</button>
+                    <button class="btn btn-primary" data-multiplier="2.0">Bet 2.0x</button>
+                    <button class="btn btn-primary" data-multiplier="3.0">Bet 3.0x</button>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="prediction-chart"></canvas>
+            </div>
+        </section>
+
+        <section class="prediction-history">
+            <h2>Recent Predictions</h2>
+            <div class="history-grid" id="history-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/particles.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/chart.js"></script>
+    <script>
+        // Initialize Chart
+        const ctx = document.getElementById('prediction-chart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: Array(10).fill().map((_, i) => `Round ${i+1}`),
+                datasets: [{
+                    label: 'Our Prediction',
+                    data: Array(10).fill().map(() => (Math.random() * 3 + 1).toFixed(2)),
+                    borderColor: '#4a6bff',
+                    backgroundColor: 'rgba(74, 107, 255, 0.1)',
+                    tension: 0.4,
+                    borderWidth: 2
+                }, {
+                    label: 'Actual Result',
+                    data: Array(10).fill().map(() => (Math.random() * 3 + 1).toFixed(2)),
+                    borderColor: '#ff6b6b',
+                    backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                    tension: 0.4,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: { mode: 'index', intersect: false }
+                },
+                scales: {
+                    y: { beginAtZero: false, min: 1 }
+                }
+            }
+        });
+
+        // Update chart every 3 seconds
+        setInterval(() => {
+            chart.data.datasets[0].data.shift();
+            chart.data.datasets[1].data.shift();
+            chart.data.datasets[0].data.push((Math.random() * 3 + 1).toFixed(2));
+            chart.data.datasets[1].data.push((Math.random() * 3 + 1).toFixed(2));
+            chart.update();
+        }, 3000);
+
+        // Populate history grid
+        const historyGrid = document.getElementById('history-grid');
+        function updateHistory() {
+            historyGrid.innerHTML = '';
+            for (let i = 0; i < 6; i++) {
+                const prediction = (Math.random() * 3 + 1).toFixed(2);
+                const actual = (prediction * (0.9 + Math.random() * 0.2)).toFixed(2);
+                const isCorrect = Math.abs(prediction - actual) < 0.5;
+                
+                historyGrid.innerHTML += `
+                    <div class="history-card ${isCorrect ? 'correct' : 'incorrect'}">
+                        <div class="round">Round ${i+1}</div>
+                        <div class="predicted">Predicted: ${prediction}x</div>
+                        <div class="actual">Actual: ${actual}x</div>
+                        <div class="status">${isCorrect ? '✓ Correct' : '✗ Incorrect'}</div>
+                    </div>
+                `;
+            }
+        }
+        updateHistory();
+        setInterval(updateHistory, 5000);
+    </script>
+</body>
+</html>

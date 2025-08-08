@@ -1,0 +1,16 @@
+{
+  "color_mode": "color",
+  "paletteCount": "64",
+  "mode": "spline",
+  "filter_speckle": "2",
+  "segmentation_granularity": "0",
+  "path_precision": "8",
+  "corner_threshold": "100",
+  "segment_length": "3.5",
+  "splice_threshold": "45",
+  "hierarchical": "stacked",
+  "gradient_step": "2",
+  "fixGaps": false,
+  "simplification": "0.2",
+  "customPaletteCountValue": "32"
+}
