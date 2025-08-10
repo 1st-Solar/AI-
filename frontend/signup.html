@@ -14,94 +14,86 @@
     <div class="auth-container">
         <div class="auth-card">
             <div class="auth-header">
-                <div class="logo-container">
-                    <img src="assets/images/logo.svg" alt="Aviator Predictor Pro" class="logo">
-                    <h2>Aviator Predictor <span>Pro</span></h2>
-                </div>
-                <h3>Create Your Account</h3>
+                <img src="assets/images/logo.svg" alt="Aviator Predictor Pro" class="logo">
+                <h2>Create Account</h2>
                 <p>Start your 7-day free trial</p>
             </div>
             
             <form class="auth-form" id="signup-form">
                 <div class="form-group">
                     <label for="name">Full Name</label>
-                    <div class="input-with-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                        </svg>
-                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
-                    </div>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
                 </div>
                 
                 <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <div class="input-with-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                        </svg>
-                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
-                    </div>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="your@email.com">
                 </div>
                 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <div class="input-with-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
-                        </svg>
-                        <input type="password" id="password" name="password" placeholder="Create a password" required>
-                    </div>
-                    <div class="password-hint">Minimum 8 characters with numbers</div>
+                    <input type="password" id="password" name="password" required placeholder="••••••••">
+                    <div class="password-hint">Minimum 8 characters</div>
                 </div>
                 
                 <div class="form-group">
                     <label for="confirm-password">Confirm Password</label>
-                    <div class="input-with-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
-                        </svg>
-                        <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
-                    </div>
+                    <input type="password" id="confirm-password" name="confirm-password" required placeholder="••••••••">
                 </div>
                 
                 <label class="checkbox-container">
                     <input type="checkbox" id="terms" required>
                     <span class="checkmark"></span>
-                    I agree to the <a href="#" class="text-link">Terms of Service</a> and <a href="#" class="text-link">Privacy Policy</a>
+                    I agree to the <a href="#" class="text-link">Terms of Service</a>
                 </label>
                 
-                <label class="checkbox-container">
-                    <input type="checkbox" id="newsletter">
-                    <span class="checkmark"></span>
-                    Subscribe to our newsletter for tips and updates
-                </label>
-                
-                <button type="submit" class="btn btn-primary btn-block btn-lg pulse">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                    </svg>
+                <button type="submit" class="btn btn-primary btn-block pulse">
                     Start Free Trial
                 </button>
                 
-                <div class="auth-divider">
-                    <span>or</span>
-                </div>
-                
-                <button type="button" class="btn btn-outline btn-block">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-                    </svg>
-                    Continue with Google
-                </button>
-                
                 <div class="auth-footer">
-                    Already have an account? <a href="login.html" class="text-link">Log in</a>
+                    Already have an account? <a href="login.html" class="text-link">Login</a>
                 </div>
             </form>
         </div>
     </div>
 
     <script src="assets/js/particles.js"></script>
-    <script src="assets/js/auth.js"></script>
+    <script>
+        // Signup Form Handling
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            // Simple validation
+            if (password !== confirmPassword) {
+                alert("Passwords don't match!");
+                return;
+            }
+
+            try {
+                const response = await fetch('/.netlify/functions/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    alert('Signup successful! Redirecting...');
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert(data.error || 'Signup failed');
+                }
+            } catch (error) {
+                alert('Network error. Please try again.');
+            }
+        });
+    </script>
 </body>
 </html>

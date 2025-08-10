@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Test</title>
+    <style>
+        body {
+            background-color: #1a1a2e;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .status {
+            padding: 20px;
+            border: 1px solid #4a6bff;
+            border-radius: 5px;
+            background: rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="status">
+        <h1>Loading Test</h1>
+        <div id="load-status">Testing resource loading...</div>
+    </div>
+
+    <!-- Test basic Supabase connection -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const statusEl = document.getElementById('load-status');
+            
+            try {
+                // Test 1: Supabase connection
+                statusEl.innerHTML += '<br><br>1. Testing Supabase connection...';
+                const supabase = supabase.createClient(
+                    'https://tdswsjzqxueepqnnrrbi.supabase.co',
+                    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRkc3dzanpxeHVlZXBxbm5ycmJpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3NzYxMDYsImV4cCI6MjA3MDM1MjEwNn0.qwulyshbDTEyKD6Y2uvPq6WWX5VZiZhbJxhI-ClVNb8'
+                );
+                
+                const { data, error } = await supabase.auth.getUser();
+                if (error) throw error;
+                statusEl.innerHTML += '<br>✓ Supabase connected successfully';
+
+                // Test 2: Particles.js
+                statusEl.innerHTML += '<br><br>2. Testing Particles.js...';
+                if (typeof particlesJS !== 'function') {
+                    throw new Error('Particles.js not loaded');
+                }
+                statusEl.innerHTML += '<br>✓ Particles.js loaded successfully';
+
+                // Test 3: CSS loading
+                statusEl.innerHTML += '<br><br>3. Testing CSS...';
+                const primaryColor = getComputedStyle(document.documentElement)
+                    .getPropertyValue('--primary').trim();
+                if (primaryColor !== '#4a6bff') {
+                    throw new Error('CSS variables not loaded');
+                }
+                statusEl.innerHTML += '<br>✓ CSS loaded successfully';
+
+                statusEl.innerHTML += '<br><br>✅ All tests passed!';
+            } catch (error) {
+                statusEl.innerHTML += `<br><br>❌ Error: ${error.message}`;
+                console.error('Test error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
